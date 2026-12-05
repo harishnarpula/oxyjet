@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OXYJET — Own the moment</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +23,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 .topbar{position:sticky;top:0;z-index:30;background:rgba(240,246,253,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .bar{height:4.6rem;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:.85rem;letter-spacing:.3em;color:var(--ink);text-decoration:none}
-.brand i{width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 .35rem rgba(201,150,47,.2)}
+.brand img{display:block;width:11rem;height:auto}.brand .logo-dark{display:none}.topbar.night .brand .logo-light{display:none}.topbar.night .brand .logo-dark{display:block}
 .nav{display:flex;gap:2.4rem}.nav a{font-size:.85rem;color:var(--muted);text-decoration:none;transition:color .3s}.nav a:hover{color:var(--sap)}
 .btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 1.8rem;border-radius:10px;background:var(--gb);background-size:170% auto;color:#fff;font:600 .9rem/1 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;border:0;box-shadow:0 12px 30px -12px rgba(29,87,208,.6);transition:background-position .5s,transform .4s,box-shadow .4s}
 .btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(23,152,221,.7)}.btn b{font-weight:400;transition:transform .3s}.btn:hover b{transform:translateX(4px)}
@@ -345,7 +346,7 @@ h2 .gt,.city .gt{animation:none}
 <ellipse cx="32" cy="36" rx="4.5" ry="9" fill="#0f2a6b"/>
 </g>
 </defs></svg>
-<header class="topbar"><div class="shell bar"><a class="brand" href="#top"><i></i>OXYJET</a><nav class="nav"><a href="#mebaa">MEBAA 2026</a><a href="#flight">Flight</a><a href="#vision">Vision</a><a href="#how">How it works</a><a href="#aircraft">Aircraft</a><a href="#roadmap">Roadmap</a><a href="#rules">The rules</a></nav></div><div class="shell trip" aria-hidden="true"><span>INDIA</span><div class="track"><b id="tripfill"></b><i id="tripjet">✈</i></div><span>DUBAI</span></div></header>
+<header class="topbar"><div class="shell bar"><a class="brand" href="#top" aria-label="OXYJET home"><img class="logo-light" src="Logo-2.png" alt="OXYJET" width="2068" height="760"><img class="logo-dark" src="logo.png" alt="" width="2172" height="724" aria-hidden="true"></a><nav class="nav"><a href="#mebaa">MEBAA 2026</a><a href="#flight">Flight</a><a href="#vision">Vision</a><a href="#how">How it works</a><a href="#aircraft">Aircraft</a><a href="#roadmap">Roadmap</a><a href="#rules">The rules</a></nav></div><div class="shell trip" aria-hidden="true"><span>INDIA</span><div class="track"><b id="tripfill"></b><i id="tripjet">✈</i></div><span>DUBAI</span></div></header>
 <main>
 <section class="dusk" id="top"><canvas id="herosky" aria-hidden="true"></canvas>
 <div class="shell dusk-in">
@@ -541,7 +542,7 @@ var SPR=(function(){var s=document.createElement('canvas');s.width=320;s.height=
 /* ---------- shared: side-view business jet, nose right, ~114 units long ---------- */
 function fus(c){c.beginPath();c.moveTo(-52,-3);c.lineTo(-40,-7);c.quadraticCurveTo(8,-10.2,34,-7.6);c.quadraticCurveTo(48,-5.2,54.5,.4);c.quadraticCurveTo(47.5,5.2,30,5.6);c.lineTo(-28,5.6);c.quadraticCurveTo(-44,4.2,-52,-3);c.closePath()}
 function dot(c,x,y,rgb,r){var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(.25,'rgba('+rgb+',.6)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
-function drawJet(c,x,y,s,pitch,o){var t=o.t||0,w=o.warm||0,gear=o.gear||0,glow=o.glow||0;
+function drawJet(c,x,y,s,pitch,o){var t=o.t||0,w=o.warm||0,gear=o.gear||0,glow=o.glow||0,brandFlip=o.brandFlip||1;
  c.save();c.translate(x,y);c.rotate(pitch);c.scale(s,s);
  if(glow>0){var g=c.createRadialGradient(-42,-11,0,-42,-11,24);g.addColorStop(0,'rgba(255,214,170,'+(.7*glow)+')');g.addColorStop(1,'rgba(255,120,150,0)');c.fillStyle=g;c.beginPath();c.arc(-42,-11,24,0,7);c.fill()}
  if(gear>0){c.strokeStyle='#35405a';c.lineWidth=1.6;c.beginPath();c.moveTo(30,4);c.lineTo(30,5+8*gear);c.moveTo(-6,5);c.lineTo(-6,5+8*gear);c.stroke();c.fillStyle='#1a2133';[30,-6].forEach(function(gx){c.beginPath();c.arc(gx,6.5+8*gear+1.5,2.6,0,7);c.fill()})}
@@ -558,9 +559,10 @@ function drawJet(c,x,y,s,pitch,o){var t=o.t||0,w=o.warm||0,gear=o.gear||0,glow=o
  if(w>0){var wg=c.createLinearGradient(-50,0,55,0);wg.addColorStop(0,'rgba(255,160,120,0)');wg.addColorStop(1,'rgba(255,170,120,'+(.38*w)+')');c.fillStyle=wg;c.fillRect(-55,-12,112,20);var bg=c.createLinearGradient(0,0,0,6);bg.addColorStop(0,'rgba(255,150,110,0)');bg.addColorStop(1,'rgba(255,140,110,'+(.35*w)+')');c.fillStyle=bg;c.fillRect(-55,0,112,6)}
  c.restore();
  var lg=c.createLinearGradient(-44,0,50,0);lg.addColorStop(0,'#0f2a6b');lg.addColorStop(.55,'#1d57d0');lg.addColorStop(1,'#c9962f');c.fillStyle=lg;c.beginPath();c.moveTo(-45,.9);c.lineTo(50,.9);c.lineTo(48.4,2.3);c.lineTo(-42,2.3);c.fill();
- for(var wx=-22;wx<=27;wx+=6.5){c.fillStyle='#14213f';c.beginPath();c.ellipse(wx,-3.3,1.55,1.95,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(wx-.4,-4,.5,.6,0,0,7);c.fill()}
+  [-22,-16,-10,24,30].forEach(function(wx){c.fillStyle='#14213f';c.beginPath();c.ellipse(wx,-3.3,1.55,1.95,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(wx-.4,-4,.5,.6,0,0,7);c.fill()});
  c.fillStyle='#0f1c3a';c.beginPath();c.moveTo(37.5,-6.7);c.quadraticCurveTo(45.5,-5.3,50,-1.8);c.lineTo(39.5,-2);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(39,-6.2);c.lineTo(42,-5.8);c.lineTo(40.5,-3);c.fill();
  c.fillStyle='rgba(60,20,50,.25)';c.fillRect(13,-7.4,.5,9.5);c.fillRect(17,-7.6,.5,9.7);
+  c.save();c.translate(7,-3.2);c.scale(brandFlip,1);c.font='italic 900 5.9px "Arial Black",Inter,system-ui,sans-serif';c.textBaseline='middle';c.textAlign='right';c.fillStyle='#0f2a6b';c.fillText('OXY',-.15,0);c.textAlign='left';c.fillStyle='#b4832a';c.fillText('JET',.15,0);c.restore();
  /* near engine */
  c.fillStyle='#c4d2e8';c.fillRect(-31,-7.6,6,2.4);
  var eg=c.createLinearGradient(0,-14.5,0,-6.5);eg.addColorStop(0,'#ffffff');eg.addColorStop(.6,'#e1e9f5');eg.addColorStop(1,'#93a5c4');c.fillStyle=eg;c.beginPath();c.moveTo(-38.5,-12.5);c.quadraticCurveTo(-30,-14.6,-19.5,-14.2);c.lineTo(-19.5,-6.8);c.quadraticCurveTo(-30,-6.4,-38.5,-8.5);c.closePath();c.fill();
@@ -638,9 +640,10 @@ function drawJetP(c,x,y,s,pitch,o){var t=o.t||0,w=o.warm||0,gear=o.gear||0,glow=
  if(w>0){var wg=c.createLinearGradient(-50,0,55,0);wg.addColorStop(0,'rgba(255,160,120,0)');wg.addColorStop(1,'rgba(255,170,120,'+(.38*w)+')');c.fillStyle=wg;c.fillRect(-55,-12,112,20);var bg=c.createLinearGradient(0,0,0,6);bg.addColorStop(0,'rgba(255,150,110,0)');bg.addColorStop(1,'rgba(255,140,110,'+(.35*w)+')');c.fillStyle=bg;c.fillRect(-55,0,112,6)}
  c.restore();
  var lg=c.createLinearGradient(-44,0,50,0);lg.addColorStop(0,'#5e1a49');lg.addColorStop(.55,'#c2185b');lg.addColorStop(1,'#f2c08e');c.fillStyle=lg;c.beginPath();c.moveTo(-45,.9);c.lineTo(50,.9);c.lineTo(48.4,2.3);c.lineTo(-42,2.3);c.fill();
- for(var wx=-22;wx<=27;wx+=6.5){c.fillStyle='#24101f';c.beginPath();c.ellipse(wx,-3.3,1.55,1.95,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(wx-.4,-4,.5,.6,0,0,7);c.fill()}
+  [-22,-16,-10,24,30].forEach(function(wx){c.fillStyle='#24101f';c.beginPath();c.ellipse(wx,-3.3,1.55,1.95,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(wx-.4,-4,.5,.6,0,0,7);c.fill()});
  c.fillStyle='#1b0c17';c.beginPath();c.moveTo(37.5,-6.7);c.quadraticCurveTo(45.5,-5.3,50,-1.8);c.lineTo(39.5,-2);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(39,-6.2);c.lineTo(42,-5.8);c.lineTo(40.5,-3);c.fill();
  c.fillStyle='rgba(60,20,50,.25)';c.fillRect(13,-7.4,.5,9.5);c.fillRect(17,-7.6,.5,9.7);
+  c.save();c.font='italic 900 5.9px "Arial Black",Inter,system-ui,sans-serif';c.textBaseline='middle';c.textAlign='right';c.fillStyle='#7b1e57';c.fillText('OXY',6.85,-3.2);c.textAlign='left';c.fillStyle='#c9962f';c.fillText('JET',7.15,-3.2);c.restore();
  /* near engine */
  c.fillStyle='#cdb9c4';c.fillRect(-31,-7.6,6,2.4);
  var eg=c.createLinearGradient(0,-14.5,0,-6.5);eg.addColorStop(0,'#ffffff');eg.addColorStop(.6,'#e3d4dc');eg.addColorStop(1,'#9c8494');c.fillStyle=eg;c.beginPath();c.moveTo(-38.5,-12.5);c.quadraticCurveTo(-30,-14.6,-19.5,-14.2);c.lineTo(-19.5,-6.8);c.quadraticCurveTo(-30,-6.4,-38.5,-8.5);c.closePath();c.fill();
@@ -748,7 +751,7 @@ function draw(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)clk+=dt;
  c.fillStyle='rgba(40,10,30,'+(.28*(1-a))+')';c.beginPath();c.ellipse(px+s*2,GY+4+a*(H-GY)*.4,55*s*(1-a*.5),4*s*(1-a*.4),0,0,7);c.fill();
  if(a>.3&&!RM){var cs=Math.cos(pitch),sn=Math.sin(pitch),ex=px+dir*(-40*cs+10.5*sn)*s,ey=py+(-40*sn-10.5*cs)*s;for(k=0;k<2;k++)parts.push({x:ex+cam+drift-dir*k*3,y:ey+(Math.random()-.5)*2,l:1});if(parts.length>420)parts.splice(0,parts.length-420)}
  for(i=parts.length-1;i>=0;i--){var q=parts[i];q.l-=dt*.32;if(q.l<=0){parts.splice(i,1);continue}var qx=q.x-(cam+drift);if(qx<-40||qx>W+40)continue;c.fillStyle='rgba(255,255,255,'+(q.l*.42)+')';c.beginPath();c.arc(qx,q.y-(1-q.l)*6,2+(1-q.l)*11,0,7);c.fill()}
- c.save();c.translate(px,0);c.scale(dir,1);drawJet(c,0,py,s,pitch,{t:t,warm:ss(.55,1,p),gear:1-ss(.1,.2,p)*(1-ss(.84,.9,p)),glow:(.55+.25*Math.sin(t*28))*(p>.03?1:.35)});c.restore();
+  c.save();c.translate(px,0);c.scale(dir,1);drawJet(c,0,py,s,pitch,{t:t,warm:ss(.55,1,p),gear:1-ss(.1,.2,p)*(1-ss(.84,.9,p)),glow:(.55+.25*Math.sin(t*28))*(p>.03?1:.35),brandFlip:dir});c.restore();
  for(i=0;i<clouds.length;i++)if(clouds[i].f>=.8)cloud(clouds[i],cam,true);c.globalAlpha=1;
  setPhase(p);$('ia').textContent=(Math.round(a*410)*100).toLocaleString('en-US')+' ft';$('is').textContent=Math.round(gs(p))+' kt';$('id').textContent=Math.round((dir<0?1-p:p)*100)+'%';$('hint').style.opacity=p<.02?1:0;
 }
